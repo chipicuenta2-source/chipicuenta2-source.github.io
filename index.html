@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adolfo Soto — Desarrollador Web</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --accent: #6c63ff;
+    --accent2: #ff6584;
+    --accent3: #43e8b0;
+    --text: #f0eeff;
+    --muted: #8884aa;
+    --border: rgba(108, 99, 255, 0.2);
+    --card-bg: rgba(26, 26, 36, 0.8);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* --- NAV --- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* --- HERO --- */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(108, 99, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108, 99, 255, 0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; max-width: 900px; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(108, 99, 255, 0.1);
+    border: 1px solid rgba(108, 99, 255, 0.3);
+    color: var(--accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent3);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 .name-line { display: block; }
+  h1 .highlight { color: var(--accent); }
+  h1 .highlight2 { color: var(--accent3); }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover { background: #7d75ff; transform: translateY(-2px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* --- SECTIONS --- */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+    line-height: 1.1;
+  }
+
+  /* --- SKILLS --- */
+  #skills { background: var(--bg2); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+
+  .skill-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .skill-icon.purple { background: rgba(108, 99, 255, 0.15); color: var(--accent); }
+  .skill-icon.green  { background: rgba(67, 232, 176, 0.15); color: var(--accent3); }
+  .skill-icon.pink   { background: rgba(255, 101, 132, 0.15); color: var(--accent2); }
+
+  .skill-card-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    background: rgba(108, 99, 255, 0.08);
+    border: 1px solid rgba(108, 99, 255, 0.15);
+    color: var(--muted);
+    font-size: 0.7rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* --- PROJECTS --- */
+  #proyectos { background: var(--bg); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 2rem;
+  }
+
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-6px); }
+
+  .project-header {
+    padding: 2rem 2rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(108,99,255,0.05), transparent);
+  }
+
+  .project-number {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .project-subtitle {
+    font-size: 0.8rem;
+    color: var(--accent3);
+    letter-spacing: 0.05em;
+  }
+
+  .project-body { padding: 1.5rem 2rem; flex: 1; }
+
+  .project-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-features li {
+    font-size: 0.78rem;
+    color: var(--muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .project-features li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .stack-tag {
+    background: rgba(67, 232, 176, 0.08);
+    border: 1px solid rgba(67, 232, 176, 0.2);
+    color: var(--accent3);
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  .project-footer {
+    padding: 1rem 2rem 1.5rem;
+    display: flex;
+    gap: 1rem;
+  }
+
+  .btn-sm {
+    font-size: 0.75rem;
+    padding: 0.5rem 1.2rem;
+  }
+
+  /* --- ABOUT --- */
+  #sobre-mi { background: var(--bg2); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 1rem;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .stat-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* --- CONTACT --- */
+  #contacto {
+    background: var(--bg);
+    text-align: center;
+  }
+
+  .contact-box {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* --- FOOTER --- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">adolfo.dev</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Disponible para trabajar</div>
+    <h1>
+      <span class="name-line">Adolfo</span>
+      <span class="name-line highlight">Rodrigo</span>
+      <span class="name-line highlight2">Soto.</span>
+    </h1>
+    <p class="hero-desc">
+      Desarrollador web junior apasionado por construir sistemas reales.
+      Trabajo con PHP, Laravel, Node.js, React y más — siempre aprendiendo,
+      siempre construyendo.
+    </p>
+    <div class="hero-cta">
+      <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+      <a href="#contacto" class="btn btn-ghost">Contactarme</a>
+      <a href="https://github.com/chipicuenta2-source" target="_blank" class="btn btn-ghost">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Tecnologías</p>
+  <h2 class="section-title">Stack & habilidades</h2>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon purple">{ }</div>
+        <span class="skill-card-name">Backend</span>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">PHP</span>
+        <span class="tag">Laravel</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">NestJS</span>
+        <span class="tag">Express</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon green">◈</div>
+        <span class="skill-card-name">Frontend</span>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">React</span>
+        <span class="tag">Next.js</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon pink">▣</div>
+        <span class="skill-card-name">Bases de datos</span>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">MySQL</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Eloquent ORM</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon purple">⬡</div>
+        <span class="skill-card-name">Herramientas</span>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">Filament</span>
+        <span class="tag">Composer</span>
+        <span class="tag">Wamp</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <p class="section-label">Portafolio</p>
+  <h2 class="section-title">Proyectos desarrollados</h2>
+  <div class="projects-grid">
+
+    <!-- Proyecto 1 -->
+    <div class="project-card">
+      <div class="project-header">
+        <p class="project-number">Proyecto 01</p>
+        <h3 class="project-title">Sistema Transportadora WillMar</h3>
+        <p class="project-subtitle">Gestión de encomiendas multi-sucursal</p>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">
+          Sistema web completo para la gestión de una empresa de transporte.
+          Permite registrar envíos, hacer seguimiento en tiempo real,
+          gestionar manifiestos de carga, conductores, vehículos y generar
+          reportes en PDF.
+        </p>
+        <ul class="project-features">
+          <li>Registro de encomiendas con número de guía auto-generado (G-00000001)</li>
+          <li>Seguimiento: Registrada → En Camino → En Destino → Entregada</li>
+          <li>Manifiestos de carga con asignación de conductor y vehículo</li>
+          <li>Reportes exportables en PDF (encomiendas, caja, manifiestos)</li>
+          <li>Control de acceso por roles: Administrador, Operador, Bodeguero</li>
+          <li>Dashboard con estadísticas y gráficos por período</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel 10</span>
+          <span class="stack-tag">PHP</span>
+          <span class="stack-tag">Filament 3</span>
+          <span class="stack-tag">MySQL</span>
+          <span class="stack-tag">DomPDF</span>
+        </div>
+      </div>
+      <div class="project-footer">
+        <a href="https://github.com/chipicuenta2-source/sistema-transportadora-willmar" target="_blank" class="btn btn-ghost btn-sm">Ver código</a>
+      </div>
+    </div>
+
+    <!-- Proyecto 2 -->
+    <div class="project-card">
+      <div class="project-header">
+        <p class="project-number">Proyecto 02</p>
+        <h3 class="project-title">Sistema de Facturación y Almacén</h3>
+        <p class="project-subtitle">Facturación electrónica Bolivia (SIN)</p>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">
+          Sistema de facturación electrónica compatible con el SIN de Bolivia,
+          con control de inventario multi-sucursal. Incluye emisión de facturas
+          con IVA, gestión de productos, movimientos de stock y reportes contables.
+        </p>
+        <ul class="project-features">
+          <li>Facturación con CUFD, CUIS, CUF y código QR (normativa boliviana)</li>
+          <li>Cálculo correcto de IVA boliviano: total × 13/113</li>
+          <li>Control de stock por sucursal con alertas de mínimo</li>
+          <li>Transferencias entre sucursales con transacciones DB</li>
+          <li>Libro de ventas y reporte de inventario exportables en PDF</li>
+          <li>Productos con código auto-generado (PRD-000001)</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel 10</span>
+          <span class="stack-tag">PHP</span>
+          <span class="stack-tag">Filament 3</span>
+          <span class="stack-tag">MySQL</span>
+          <span class="stack-tag">DomPDF</span>
+        </div>
+      </div>
+      <div class="project-footer">
+        <a href="https://github.com/chipicuenta2-source/sistema-facturacion-almacen" target="_blank" class="btn btn-ghost btn-sm">Ver código</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi">
+  <p class="section-label">Quién soy</p>
+  <h2 class="section-title">Sobre mí</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        Soy <strong>Adolfo Rodrigo Soto Arnez</strong>, desarrollador web junior
+        con experiencia práctica construyendo sistemas de gestión empresarial reales
+        desde cero.
+      </p>
+      <p>
+        Me especializo en el desarrollo con <strong>PHP y Laravel</strong> para el
+        backend, trabajando con paneles administrativos modernos como Filament.
+        También tengo conocimientos en el ecosistema <strong>JavaScript/TypeScript</strong>
+        con Node.js, NestJS, React y Next.js.
+      </p>
+      <p>
+        Soy <strong>apasionado por seguir aprendiendo</strong>. Cada proyecto
+        es una oportunidad para mejorar, entender nuevos requerimientos de negocio
+        y escribir mejor código. Me motiva construir herramientas que resuelvan
+        problemas reales.
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box">
+        <span class="stat-number">2</span>
+        <span class="stat-label">Sistemas desarrollados</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">8+</span>
+        <span class="stat-label">Tecnologías</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">100%</span>
+        <span class="stat-label">Proyectos propios</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">∞</span>
+        <span class="stat-label">Ganas de aprender</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contact-box">
+    <p class="section-label">Contacto</p>
+    <h2 class="section-title">¿Trabajamos juntos?</h2>
+    <p class="contact-desc">
+      Estoy buscando mi primera oportunidad profesional como desarrollador.
+      Si tienes un proyecto o una posición disponible, me encantaría conversar.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:chipicuenta2@gmail.com" class="btn btn-primary">chipicuenta2@gmail.com</a>
+      <a href="https://github.com/chipicuenta2-source" target="_blank" class="btn btn-ghost">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Adolfo Rodrigo Soto Arnez — Desarrollador Web</span>
+  <span>Bolivia · 2026</span>
+</footer>
+
+</body>
+</html>
