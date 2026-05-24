@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adolfo Soto — Desarrollador Web</title>
+<title>Adolfo Soto — Desarrollador Fullstack</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -183,6 +183,13 @@
   }
   .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
+  .btn-green {
+    background: rgba(67, 232, 176, 0.1);
+    color: var(--accent3);
+    border: 1px solid rgba(67, 232, 176, 0.3);
+  }
+  .btn-green:hover { background: rgba(67, 232, 176, 0.2); transform: translateY(-2px); }
+
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
     to   { opacity: 1; transform: translateY(0); }
@@ -246,6 +253,7 @@
   .skill-icon.purple { background: rgba(108, 99, 255, 0.15); color: var(--accent); }
   .skill-icon.green  { background: rgba(67, 232, 176, 0.15); color: var(--accent3); }
   .skill-icon.pink   { background: rgba(255, 101, 132, 0.15); color: var(--accent2); }
+  .skill-icon.orange { background: rgba(255, 165, 0, 0.15); color: #ffa500; }
 
   .skill-card-name {
     font-family: 'Syne', sans-serif;
@@ -274,7 +282,18 @@
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+  }
+
+  /* Proyecto estrella ocupa todo el ancho */
+  .project-card.featured {
+    grid-column: 1 / -1;
+  }
+
+  .project-card.featured .project-body-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 2rem;
   }
 
@@ -289,10 +308,43 @@
   }
   .project-card:hover { border-color: var(--accent); transform: translateY(-6px); }
 
+  .project-card.featured {
+    border-color: rgba(108, 99, 255, 0.4);
+    background: linear-gradient(135deg, rgba(108,99,255,0.05), rgba(67,232,176,0.03));
+  }
+
+  .project-card.featured:hover {
+    border-color: var(--accent3);
+  }
+
   .project-header {
     padding: 2rem 2rem 1rem;
     border-bottom: 1px solid var(--border);
     background: linear-gradient(135deg, rgba(108,99,255,0.05), transparent);
+  }
+
+  .project-card.featured .project-header {
+    background: linear-gradient(135deg, rgba(108,99,255,0.1), rgba(67,232,176,0.05));
+  }
+
+  .project-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(67, 232, 176, 0.1);
+    border: 1px solid rgba(67, 232, 176, 0.3);
+    color: var(--accent3);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-badge::before {
+    content: '★';
+    font-size: 0.6rem;
   }
 
   .project-number {
@@ -309,6 +361,10 @@
     font-weight: 700;
     margin-bottom: 0.5rem;
     letter-spacing: -0.01em;
+  }
+
+  .project-card.featured .project-title {
+    font-size: 1.8rem;
   }
 
   .project-subtitle {
@@ -366,10 +422,17 @@
     letter-spacing: 0.05em;
   }
 
+  .stack-tag.ai {
+    background: rgba(255, 101, 132, 0.08);
+    border-color: rgba(255, 101, 132, 0.2);
+    color: var(--accent2);
+  }
+
   .project-footer {
     padding: 1rem 2rem 1.5rem;
     display: flex;
     gap: 1rem;
+    flex-wrap: wrap;
   }
 
   .btn-sm {
@@ -411,7 +474,10 @@
     border-radius: 10px;
     padding: 1.5rem;
     text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
   }
+
+  .stat-box:hover { border-color: var(--accent); transform: translateY(-4px); }
 
   .stat-number {
     font-family: 'Syne', sans-serif;
@@ -474,6 +540,7 @@
     section { padding: 4rem 1.5rem; }
     .about-grid { grid-template-columns: 1fr; gap: 2rem; }
     .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured .project-body-inner { grid-template-columns: 1fr; }
     footer { flex-direction: column; gap: 0.5rem; text-align: center; }
   }
 </style>
@@ -495,16 +562,16 @@
   <div class="hero-grid"></div>
   <div class="hero-glow"></div>
   <div class="hero-content">
-    <div class="hero-tag">Disponible para trabajar</div>
+    <div class="hero-tag">Disponible para proyectos freelance</div>
     <h1>
       <span class="name-line">Adolfo</span>
       <span class="name-line highlight">Rodrigo</span>
       <span class="name-line highlight2">Soto.</span>
     </h1>
     <p class="hero-desc">
-      Desarrollador web junior apasionado por construir sistemas reales.
-      Trabajo con PHP, Laravel, Node.js, React y más — siempre aprendiendo,
-      siempre construyendo.
+      Desarrollador fullstack especializado en sistemas de gestión empresarial
+      e integración de inteligencia artificial. Trabajo con Laravel, React, Node.js
+      y Claude API — construyendo soluciones reales en producción.
     </p>
     <div class="hero-cta">
       <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
@@ -543,8 +610,8 @@
         <span class="tag">React</span>
         <span class="tag">Next.js</span>
         <span class="tag">TypeScript</span>
-        <span class="tag">HTML</span>
-        <span class="tag">CSS</span>
+        <span class="tag">Tailwind CSS</span>
+        <span class="tag">Three.js</span>
       </div>
     </div>
 
@@ -562,15 +629,16 @@
 
     <div class="skill-card">
       <div class="skill-card-header">
-        <div class="skill-icon purple">⬡</div>
-        <span class="skill-card-name">Herramientas</span>
+        <div class="skill-icon orange">⬡</div>
+        <span class="skill-card-name">IA & Herramientas</span>
       </div>
       <div class="skill-tags">
+        <span class="tag">Claude API</span>
+        <span class="tag">WebXR</span>
         <span class="tag">Git</span>
-        <span class="tag">GitHub</span>
         <span class="tag">Filament</span>
-        <span class="tag">Composer</span>
-        <span class="tag">Wamp</span>
+        <span class="tag">Railway</span>
+        <span class="tag">Vercel</span>
       </div>
     </div>
 
@@ -583,19 +651,72 @@
   <h2 class="section-title">Proyectos desarrollados</h2>
   <div class="projects-grid">
 
-    <!-- Proyecto 1 -->
+    <!-- HOLO — Proyecto estrella -->
+    <div class="project-card featured">
+      <div class="project-header">
+        <div class="project-badge">Proyecto estrella — En producción</div>
+        <p class="project-number">Proyecto 01</p>
+        <h3 class="project-title">HOLO — Plataforma educativa de inglés con IA y VR</h3>
+        <p class="project-subtitle">React · Laravel · Claude API · Three.js · WebXR · 80+ usuarios activos</p>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div>
+            <p class="project-desc">
+              Plataforma web gamificada de aprendizaje de inglés que combina inteligencia
+              artificial conversacional, entornos de realidad virtual 3D y un sistema de
+              gamificación completo. Desarrollada íntegramente desde cero, actualmente
+              en producción con más de 80 usuarios activos.
+            </p>
+            <ul class="project-features">
+              <li>Speaking Practice con evaluación de pronunciación en tiempo real via Claude API</li>
+              <li>11 escenarios inmersivos 2D (aeropuerto, hotel, restaurante, médico, transporte)</li>
+              <li>VR Immersion: entornos 360° reales con robot 3D animado (Three.js + WebXR)</li>
+              <li>Cosmic Listening: videos reales con cuestionarios por nivel A1–C2</li>
+              <li>Game Planet: quizzes gamificados con sistema de puntos Stardust</li>
+              <li>Panel Admin con estadísticas, rankings y actividad por módulo</li>
+              <li>Panel Profesor para gestión de grupos y seguimiento de estudiantes</li>
+              <li>240 ejercicios y 180 preguntas generadas automáticamente con IA</li>
+            </ul>
+          </div>
+          <div>
+            <div class="project-stack">
+              <span class="stack-tag">React 18</span>
+              <span class="stack-tag">Vite</span>
+              <span class="stack-tag">Tailwind CSS</span>
+              <span class="stack-tag">Three.js</span>
+              <span class="stack-tag">WebXR</span>
+              <span class="stack-tag">Laravel 10</span>
+              <span class="stack-tag">MySQL</span>
+              <span class="stack-tag">Laravel Sanctum</span>
+              <span class="stack-tag">Spatie Permissions</span>
+              <span class="stack-tag ai">Claude API (Anthropic)</span>
+              <span class="stack-tag ai">Web Speech API</span>
+              <span class="stack-tag">Vercel</span>
+              <span class="stack-tag">Railway</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-footer">
+        <a href="https://holo-frontend-two.vercel.app" target="_blank" class="btn btn-green btn-sm">🌐 Ver demo en vivo</a>
+        <a href="https://github.com/chipicuenta2-source/holo-frontend" target="_blank" class="btn btn-ghost btn-sm">Frontend</a>
+        <a href="https://github.com/chipicuenta2-source/holo-backend" target="_blank" class="btn btn-ghost btn-sm">Backend</a>
+      </div>
+    </div>
+
+    <!-- WillMar -->
     <div class="project-card">
       <div class="project-header">
-        <p class="project-number">Proyecto 01</p>
+        <p class="project-number">Proyecto 02</p>
         <h3 class="project-title">Sistema Transportadora WillMar</h3>
         <p class="project-subtitle">Gestión de encomiendas multi-sucursal</p>
       </div>
       <div class="project-body">
         <p class="project-desc">
-          Sistema web completo para la gestión de una empresa de transporte.
-          Permite registrar envíos, hacer seguimiento en tiempo real,
-          gestionar manifiestos de carga, conductores, vehículos y generar
-          reportes en PDF.
+          Sistema web completo para la gestión operativa de una empresa de transporte.
+          Administra envíos, conductores, vehículos y sucursales desde un panel
+          centralizado con control de acceso por roles. Más de 2.900 encomiendas registradas.
         </p>
         <ul class="project-features">
           <li>Registro de encomiendas con número de guía auto-generado (G-00000001)</li>
@@ -618,18 +739,17 @@
       </div>
     </div>
 
-    <!-- Proyecto 2 -->
+    <!-- Facturación -->
     <div class="project-card">
       <div class="project-header">
-        <p class="project-number">Proyecto 02</p>
+        <p class="project-number">Proyecto 03</p>
         <h3 class="project-title">Sistema de Facturación y Almacén</h3>
         <p class="project-subtitle">Facturación electrónica Bolivia (SIN)</p>
       </div>
       <div class="project-body">
         <p class="project-desc">
-          Sistema de facturación electrónica compatible con el SIN de Bolivia,
-          con control de inventario multi-sucursal. Incluye emisión de facturas
-          con IVA, gestión de productos, movimientos de stock y reportes contables.
+          Sistema de facturación electrónica compatible con la normativa del SIN de Bolivia,
+          con módulo de inventario integrado para control de stock por sucursal.
         </p>
         <ul class="project-features">
           <li>Facturación con CUFD, CUIS, CUF y código QR (normativa boliviana)</li>
@@ -648,7 +768,7 @@
         </div>
       </div>
       <div class="project-footer">
-        <a href="https://github.com/chipicuenta2-source/sistema-facturacion-almacen" target="_blank" class="btn btn-ghost btn-sm">Ver código</a>
+        <a href="https://github.com/chipicuenta2-source/sistema-almacen" target="_blank" class="btn btn-ghost btn-sm">Ver código</a>
       </div>
     </div>
 
@@ -662,35 +782,34 @@
   <div class="about-grid">
     <div class="about-text">
       <p>
-        Soy <strong>Adolfo Rodrigo Soto Arnez</strong>, desarrollador web junior
-        con experiencia práctica construyendo sistemas de gestión empresarial reales
-        desde cero.
+        Soy <strong>Adolfo Rodrigo Soto Arnez</strong>, desarrollador web fullstack
+        especializado en sistemas de gestión empresarial e integración de inteligencia artificial.
+        Construyo soluciones completas desde el backend hasta el frontend, listas para producción.
       </p>
       <p>
-        Me especializo en el desarrollo con <strong>PHP y Laravel</strong> para el
-        backend, trabajando con paneles administrativos modernos como Filament.
-        También tengo conocimientos en el ecosistema <strong>JavaScript/TypeScript</strong>
-        con Node.js, NestJS, React y Next.js.
+        Me especializo en <strong>PHP y Laravel</strong> para el backend con paneles
+        administrativos modernos en Filament, y en <strong>React</strong> para interfaces
+        de usuario interactivas. También integro <strong>Claude API (Anthropic)</strong>
+        para funcionalidades de IA conversacional en aplicaciones web.
       </p>
       <p>
-        Soy <strong>apasionado por seguir aprendiendo</strong>. Cada proyecto
-        es una oportunidad para mejorar, entender nuevos requerimientos de negocio
-        y escribir mejor código. Me motiva construir herramientas que resuelvan
-        problemas reales.
+        He trabajado en el sector financiero desarrollando y dando mantenimiento a sistemas
+        empresariales, brindando soporte técnico a distintas entidades. Cada proyecto
+        es una oportunidad para construir herramientas que resuelvan problemas reales.
       </p>
     </div>
     <div class="about-stats">
       <div class="stat-box">
-        <span class="stat-number">2</span>
-        <span class="stat-label">Sistemas desarrollados</span>
+        <span class="stat-number">3</span>
+        <span class="stat-label">Sistemas en producción</span>
       </div>
       <div class="stat-box">
-        <span class="stat-number">8+</span>
+        <span class="stat-number">80+</span>
+        <span class="stat-label">Usuarios activos en HOLO</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">10+</span>
         <span class="stat-label">Tecnologías</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-number">100%</span>
-        <span class="stat-label">Proyectos propios</span>
       </div>
       <div class="stat-box">
         <span class="stat-number">∞</span>
@@ -706,18 +825,19 @@
     <p class="section-label">Contacto</p>
     <h2 class="section-title">¿Trabajamos juntos?</h2>
     <p class="contact-desc">
-      Estoy buscando mi primera oportunidad profesional como desarrollador.
-      Si tienes un proyecto o una posición disponible, me encantaría conversar.
+      Disponible para proyectos freelance y oportunidades de desarrollo.
+      Si tienes un proyecto en mente, me encantaría conversar.
     </p>
     <div class="contact-links">
       <a href="mailto:chipicuenta2@gmail.com" class="btn btn-primary">chipicuenta2@gmail.com</a>
       <a href="https://github.com/chipicuenta2-source" target="_blank" class="btn btn-ghost">GitHub</a>
+      <a href="https://holo-frontend-two.vercel.app" target="_blank" class="btn btn-green">Ver HOLO en vivo</a>
     </div>
   </div>
 </section>
 
 <footer>
-  <span>Adolfo Rodrigo Soto Arnez — Desarrollador Web</span>
+  <span>Adolfo Rodrigo Soto Arnez — Desarrollador Fullstack</span>
   <span>Bolivia · 2026</span>
 </footer>
 
